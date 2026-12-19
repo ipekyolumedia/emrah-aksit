@@ -769,7 +769,7 @@ function build(T){
   label('Yapı · 1.000 m² brüt',4,20,-6);label('Arazi · 19.450 m²',-36,12,-56);label('Meyve ağaçları',40,15,-50);label('Çocuk parkı',36,11,26);
   // kamera + etkileşim
   let ang=-.75,tAng=ang,el=.66,tEl=el,dist=185;
-  function place(){cam.position.set(Math.sin(ang)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(ang)*Math.cos(el)*dist);cam.lookAt(0,0,0)}
+  function place(){const D=dist*(cam.aspect<1?1.5:1);cam.position.set(Math.sin(ang)*Math.cos(el)*D,Math.sin(el)*D,Math.cos(ang)*Math.cos(el)*D);cam.lookAt(0,0,0)}
   let dn=false,px=0,py=0,idle=0;
   host.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;hint.style.opacity=0;host.setPointerCapture(e.pointerId)});
   host.addEventListener('pointermove',e=>{if(!dn)return;tAng-=(e.clientX-px)*.008;if(e.pointerType==='mouse')tEl=Math.min(1.25,Math.max(.25,tEl+(e.clientY-py)*.005));px=e.clientX;py=e.clientY;idle=0});
