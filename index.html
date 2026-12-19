@@ -131,13 +131,13 @@ section{position:relative}
 
 .stage-wrap{position:relative}
 .stage-label{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px;font-size:13px;color:#b9bdbb}
-.stage{position:relative;height:clamp(380px,52vw,560px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:clamp(300px,40vw,470px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.drag{cursor:grabbing}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .card3d{position:absolute;width:var(--cw);height:calc(var(--cw)*.72);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.36);border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(212,181,126,.25);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:filter .5s,opacity .5s}
 .card3d img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .card3d figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.card3d.dim{filter:brightness(.45) saturate(.7)}
+.card3d.dim{filter:brightness(.55) saturate(.75)}
 .rooms{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .room{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;color:#cfd2cf;transition:all .35s}
 .room:hover{border-color:var(--brass2);color:var(--ivory)}
@@ -628,8 +628,8 @@ let cw,R,rot=0,target=0,vel=0,active=0;
 P.forEach((p,i)=>{const f=document.createElement('figure');f.className='card3d';f.innerHTML=`<img src="img/ilan/${p[0]}.webp" alt="${p[1]}" loading="lazy" draggable="false"><figcaption>${p[1]}</figcaption>`;f.dataset.i=i;ring.appendChild(f);
 const b=document.createElement('button');b.className='room';b.textContent=p[1];b.setAttribute('role','tab');b.onclick=()=>goTo(i);rooms.appendChild(b)});
 const cards=$$('.card3d'),rbtn=$$('.room');
-function size(){const w=stage.clientWidth;cw=Math.min(440,Math.max(220,w*.36));R=Math.round(cw/2/Math.tan(Math.PI/N))+30;stage.style.setProperty('--cw',cw+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);render()}
-function render(){ring.style.transform=`translateZ(${-R-40}px) rotateY(${rot}deg)`;let a=Math.round(-rot/STEP)%N;if(a<0)a+=N;if(a!==active||!rbtn[a].classList.contains('on')){active=a;cards.forEach((c,i)=>c.classList.toggle('dim',i!==a));rbtn.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-selected',i===a)})}}
+function size(){const w=stage.clientWidth;cw=Math.min(540,Math.max(230,w*.42));R=Math.round(cw/2/Math.tan(Math.PI/N))+30;stage.style.setProperty('--cw',cw+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);render()}
+function render(){ring.style.transform=`translateZ(${-R}px) rotateY(${rot}deg)`;let a=Math.round(-rot/STEP)%N;if(a<0)a+=N;if(a!==active||!rbtn[a].classList.contains('on')){active=a;cards.forEach((c,i)=>c.classList.toggle('dim',i!==a));rbtn.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-selected',i===a)})}}
 function goTo(i){let d=(-i*STEP)-target;d=((d%360)+540)%360-180;target+=d;if(RM){rot=target;render()}}
 let drag=false,sx=0,sr=0,moved=0,auto=!RM,lastT=0;
 stage.addEventListener('pointerdown',e=>{drag=true;moved=0;sx=e.clientX;sr=target;stage.classList.add('drag');auto=false});
@@ -762,10 +762,10 @@ function build(T){
   function label(txt,x,y,z){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const g=cv.getContext('2d');
     g.fillStyle='rgba(15,20,24,.82)';g.beginPath();g.roundRect(8,24,496,80,40);g.fill();g.strokeStyle='#d4b57e';g.lineWidth=2;g.stroke();
     g.fillStyle='#f4efe6';g.font='500 38px Manrope, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,66);
-    const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false}));sp.scale.set(26,6.5,1);sp.position.set(x,y,z);sp.renderOrder=9;G.add(sp)}
-  label('Yapı · 1.000 m² brüt',4,18,-6);label('Arazi · 19.450 m²',-40,10,-58);label('Meyve ağaçları',40,13,-46);label('Çocuk parkı',30,9,22);
+    const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false}));sp.scale.set(40,10,1);sp.position.set(x,y,z);sp.renderOrder=9;G.add(sp)}
+  label('Yapı · 1.000 m² brüt',4,20,-6);label('Arazi · 19.450 m²',-36,12,-56);label('Meyve ağaçları',40,15,-50);label('Çocuk parkı',36,11,26);
   // kamera + etkileşim
-  let ang=-.75,tAng=ang,el=.62,tEl=el,dist=235;
+  let ang=-.75,tAng=ang,el=.66,tEl=el,dist=185;
   function place(){cam.position.set(Math.sin(ang)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(ang)*Math.cos(el)*dist);cam.lookAt(0,0,0)}
   let dn=false,px=0,py=0,idle=0;
   host.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;hint.style.opacity=0;host.setPointerCapture(e.pointerId)});
