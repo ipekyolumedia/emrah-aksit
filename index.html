@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Emrah Akşit — Gayrimenkul Danışmanı · İstanbul</title>
+<meta name="description" content="Emrah Akşit — RE/MAX Marca ofisi gayrimenkul danışmanı. Konut, villa ve çiftlik, ticari ve sanayi gayrimenkulünde kişisel danışmanlık.">
+<meta name="theme-color" content="#0f1418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f1418'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' fill='%23d4b57e' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1418; --night:#161e24; --night2:#1d262d; --line:rgba(212,181,126,.22);
+  --ivory:#f4efe6; --paper:#ebe4d7; --stone:#d9d0bf;
+  --brass:#b8955a; --brass2:#d4b57e; --muted:#9aa0a0; --text:#2a2f33;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ivory);color:var(--text);line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{width:min(1280px,100%);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--brass)}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h2 em,h1 em{font-style:italic;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.04em;transition:transform .5s var(--ease),background .4s,color .4s,border-color .4s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-brass{background:var(--brass);color:var(--ink)}
+.btn-brass:hover{background:var(--brass2)}
+.btn-line{border:1px solid currentColor}
+.btn-line:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:#26313a}
+.btn-line-dark{border:1px solid var(--ink);color:var(--ink)}
+.btn-line-dark:hover{background:var(--ink);color:var(--ivory)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s,backdrop-filter .5s,transform .5s var(--ease)}
+.hdr.solid{background:rgba(15,20,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr.hide{transform:translateY(-100%)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;color:var(--ivory)}
+.brand{display:flex;align-items:center;gap:14px}
+.mono{width:44px;height:44px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:18px;color:var(--brass2);letter-spacing:.04em}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav{display:flex;gap:34px;font-size:13px;letter-spacing:.08em}
+.nav a{position:relative;opacity:.82;transition:opacity .3s}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr .btn{padding:11px 20px}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1px;background:var(--ivory);transition:transform .4s var(--ease),top .4s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:22px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:8px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+.menu-open .mnav{clip-path:inset(0 0 0 0)}
+.mnav a{font-family:var(--serif);font-size:44px;line-height:1.25}
+.mnav .btn{margin-top:28px;align-self:flex-start;font-family:var(--sans);font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--ivory);overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:-6% 0 0;background:url(img/ilan/e02.webp) center/cover;opacity:.32;transform:scale(1.08);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,20,24,.55) 0%,rgba(15,20,24,.2) 35%,rgba(15,20,24,.92) 88%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding-top:140px;padding-bottom:72px}
+.hero h1{font-size:clamp(56px,10vw,156px);line-height:.92;font-weight:400}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.loaded .hero h1 .ln>span{transform:none}
+.loaded .hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero .role{margin-top:28px;font-size:clamp(15px,1.4vw,18px);color:#cfd2cf;max-width:560px}
+.hero .role strong{color:var(--ivory);font-weight:500}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.loaded .fade{opacity:1;transform:none}
+.loaded .fade.d1{transition-delay:.35s}.loaded .fade.d2{transition-delay:.5s}.loaded .fade.d3{transition-delay:.65s}
+.arch{position:relative;justify-self:end;width:min(360px,100%);aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;border:1px solid var(--line)}
+.arch img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.arch-tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(15,20,24,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.45;transition:background .3s}
+.arch-tag:hover{background:rgba(15,20,24,.92)}
+.arch-tag b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;color:var(--brass2)}
+.scrollcue{position:absolute;left:50%;bottom:22px;z-index:3;width:1px;height:46px;background:linear-gradient(var(--brass),transparent);animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ticker */
+.ticker{background:var(--brass);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker-in{display:inline-flex;gap:0;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--serif);font-size:24px;font-style:italic;padding:0 26px}
+.ticker i{font-style:normal;opacity:.5}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{background:var(--night);color:var(--ivory);padding:70px 0 54px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.stat{padding:28px 18px 0 0}
+.stat+.stat{padding-left:22px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1;color:var(--brass2)}
+.stat span{display:block;margin-top:10px;font-size:13px;color:#b9bdbb;line-height:1.45}
+.src{margin-top:26px;font-size:12px;color:var(--muted)}
+.src a{text-decoration:underline;text-underline-offset:3px}
+
+/* section */
+section{position:relative}
+.sec{padding:clamp(90px,12vw,160px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head p{max-width:440px;color:#555b5f}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* showcase */
+.show{background:var(--ink);color:var(--ivory);overflow:hidden}
+.show .sec-head p{color:#b9bdbb}
+.show-title{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.show-title h2{font-size:clamp(36px,5vw,72px)}
+.price{text-align:right}
+.price b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,60px);color:var(--brass2);line-height:1}
+.price small{display:block;margin-top:8px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.06em;color:#d8d6cf}
+
+.stage-wrap{position:relative}
+.stage-label{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px;font-size:13px;color:#b9bdbb}
+.stage{position:relative;height:clamp(380px,52vw,560px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.card3d{position:absolute;width:var(--cw);height:calc(var(--cw)*.72);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.36);border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(212,181,126,.25);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:filter .5s,opacity .5s}
+.card3d img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card3d figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.card3d.dim{filter:brightness(.45) saturate(.7)}
+.rooms{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.room{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;color:#cfd2cf;transition:all .35s}
+.room:hover{border-color:var(--brass2);color:var(--ivory)}
+.room.on{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.stage-nav{display:flex;gap:10px}
+.circ{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .35s}
+.circ:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.circ svg{width:18px;height:18px}
+
+.show-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:90px}
+.panel{background:var(--night);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.panel-h h3{font-size:26px}
+.maket{position:relative;height:clamp(340px,40vw,470px);touch-action:pan-y;cursor:grab}
+.maket canvas{display:block;width:100%;height:100%}
+.maket-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#b9bdbb;font-size:14px}
+.maket-legend{position:absolute;left:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#cfd2cf;pointer-events:none}
+.maket-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.maket-hint{position:absolute;right:16px;top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass2);pointer-events:none;transition:opacity .6s}
+.note{padding:16px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
+.ratio{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px 24px;border-top:1px solid var(--line)}
+.ratio svg{width:92px;height:92px}
+.ratio b{font-family:var(--serif);font-size:34px;font-weight:400;color:var(--brass2);line-height:1}
+.ratio p{font-size:13px;color:#b9bdbb;margin-top:6px}
+
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 14px;font-size:13px;color:#b9bdbb;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .3s,border-color .3s}
+.tab.on{color:var(--ivory);border-color:var(--brass)}
+.tabp{display:none;padding:8px 24px 18px}
+.tabp.on{display:block;animation:tp .6s var(--ease)}
+@keyframes tp{from{opacity:0;transform:translateY(8px)}}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(212,181,126,.16);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv span{color:#9ea3a2}
+.kv b{font-weight:500;text-align:right}
+.panel ul.feat{list-style:none;padding:6px 0}
+.panel ul.feat li{padding:10px 0 10px 26px;position:relative;font-size:14px;border-bottom:1px dashed rgba(212,181,126,.16)}
+.panel ul.feat li:last-child{border-bottom:0}
+.panel ul.feat li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:1px;background:var(--brass)}
+.map{position:relative;height:260px;border-top:1px solid var(--line);overflow:hidden}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) sepia(.25) contrast(.95) brightness(.85)}
+.map-pin{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid var(--brass);background:rgba(184,149,90,.18);pointer-events:none;animation:pulse 3s infinite}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.9}50%{transform:scale(1.05);opacity:.55}}
+.map-cap{position:absolute;left:12px;top:12px;background:rgba(15,20,24,.85);color:var(--ivory);font-size:12px;padding:8px 12px;border-radius:8px;pointer-events:none}
+.acts{display:flex;flex-direction:column;gap:10px;padding:20px 24px 24px;border-top:1px solid var(--line)}
+.acts .btn{justify-content:center}
+
+/* portfolio */
+.port{background:var(--ivory)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.flt{border:1px solid #cbbfa9;border-radius:999px;padding:9px 18px;font-size:13px;transition:all .35s}
+.flt.on,.flt:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
+.pcard{display:block;background:#fff;border-radius:16px;overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(15,20,24,.45)}
+.pcard .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--stone)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pcard:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;left:14px;top:14px;background:rgba(15,20,24,.86);color:var(--ivory);font-size:10px;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
+.pcard .bd{padding:20px 22px 22px}
+.pcard .pr{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--ink);line-height:1}
+.pcard .ty{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-top:10px}
+.pcard h3{font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.45;margin-top:8px;text-transform:none;letter-spacing:0;color:#33393d}
+.pcard .meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #eee6d8;font-size:12px;color:#6a7074}
+.pcard.hidden{display:none}
+.port-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+
+/* approach */
+.appr{background:var(--paper)}
+.appr-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.appr-quote{font-family:var(--serif);font-size:clamp(30px,3.6vw,50px);line-height:1.15;color:var(--ink)}
+.appr-quote em{color:var(--brass)}
+.appr-who{margin-top:30px;display:flex;align-items:center;gap:16px;font-size:14px;color:#555b5f}
+.appr-who .mono{color:var(--brass);border-color:var(--brass)}
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:28px 0;border-top:1px solid #cdbfa6}
+.steps li:last-child{border-bottom:1px solid #cdbfa6}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:28px;color:var(--brass);line-height:1}
+.steps h3{font-size:28px;color:var(--ink)}
+.steps p{margin-top:8px;color:#4c5256;font-size:15px}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#cdbfa6;border:1px solid #cdbfa6;border-radius:16px;overflow:hidden;margin-top:clamp(60px,8vw,100px)}
+.area{background:var(--paper);padding:28px 24px;transition:background .4s}
+.area:hover{background:#e4dccb}
+.area b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink)}
+.area span{display:block;font-size:13px;color:#5d6367;margin-top:8px}
+
+/* reviews */
+.revs{background:var(--night);color:var(--ivory);overflow:hidden}
+.revs .sec-head p{color:#b9bdbb}
+.score{display:flex;align-items:baseline;gap:14px}
+.score b{font-family:var(--serif);font-size:clamp(64px,8vw,110px);font-weight:400;line-height:.9;color:var(--brass2)}
+.score span{font-size:14px;color:#b9bdbb}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 30px;margin:0 calc(var(--pad)*-1);scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.rcard{flex:0 0 min(420px,84vw);scroll-snap-align:start;background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:330px;user-select:none;-webkit-user-select:none;transition:border-color .4s,transform .6s var(--ease)}
+.rcard:hover{border-color:var(--brass);transform:translateY(-4px)}
+.rcard .q{font-family:var(--serif);font-size:58px;line-height:.5;color:var(--brass)}
+.rcard blockquote{font-family:var(--serif);font-size:22px;line-height:1.38;margin-top:16px}
+.rcard footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#b9bdbb}
+.rcard footer b{color:var(--ivory);font-weight:500;font-size:14px;display:block}
+.stars{color:var(--brass2);letter-spacing:3px}
+.rev-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px}
+.bar{flex:1;max-width:280px;height:1px;background:var(--line);position:relative}
+.bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--brass);width:20%;transition:transform .2s}
+
+/* contact */
+.cta{background:var(--ink);color:var(--ivory);overflow:hidden}
+.cta-big{font-size:clamp(48px,9vw,140px);line-height:.95;font-weight:400}
+.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);margin-top:70px}
+.clist a,.clist div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-top:1px solid var(--line);transition:padding .5s var(--ease),color .3s}
+.clist a:last-child,.clist div:last-child{border-bottom:1px solid var(--line)}
+.clist a:hover{padding-left:12px;color:var(--brass2)}
+.clist span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);flex:none}
+.clist b{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:500;text-align:right}
+.office{background:var(--night);border:1px solid var(--line);border-radius:18px;padding:28px}
+.office h3{font-size:30px}
+.office p{color:#b9bdbb;font-size:14px;margin-top:12px}
+.office .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.office .btn{padding:12px 18px;font-size:13px}
+.plats{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.plats a{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;color:#d8d6cf;transition:color .3s}
+.plats a:hover{color:var(--brass2)}
+
+footer.ft{background:#0a0e11;color:#8d9393;font-size:12px;padding:34px 0}
+.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.ft a{color:#c9c6bd;text-decoration:underline;text-underline-offset:3px}
+.ft p{max-width:720px;line-height:1.6}
+
+/* floating WA */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform:scale(0);transition:transform .6s var(--ease)}
+.fab.on{transform:scale(1)}
+.fab svg{width:26px;height:26px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,14,17,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:80vh;border-radius:8px;object-fit:contain}
+.lb-cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#cfd2cf;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.lb .circ{position:absolute;top:50%;margin-top:-24px;color:var(--ivory)}
+.lb .prev{left:18px}.lb .next{right:18px}
+.lb .close{top:20px;right:20px;margin:0}
+
+/* cursor glow */
+.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(212,181,126,.10),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .6s}
+
+@media (max-width:1024px){
+  .nav,.hdr .btn{display:none}
+  .burger{display:block}
+  .hero .wrap{grid-template-columns:1fr}
+  .arch{justify-self:start;width:min(300px,70vw);aspect-ratio:4/3;border-radius:200px 200px 6px 6px}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(4){border-left:0;padding-left:0}
+  .show-grid,.appr-grid,.cta-grid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .areas{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hero .wrap{padding-bottom:56px}
+  .arch{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{padding-left:0!important;border-left:0!important}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .show-title{grid-template-columns:1fr}
+  .price{text-align:left}
+  .pgrid{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr}
+  .kv{font-size:13px}
+  .stage-label .stage-nav{display:none}
+  .clist b{font-size:19px}
+  .rcard blockquote{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv,.fade{opacity:1;transform:none}
+  .hero h1 .ln>span{transform:none}
+  .ticker-in{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Emrah Akşit — ana sayfa">
+      <span class="mono">EA</span>
+      <span><b>Emrah Akşit</b><small>Gayrimenkul Danışmanı</small></span>
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#vitrin">Vitrin</a><a href="#portfoy">Portföy</a><a href="#yaklasim">Yaklaşım</a><a href="#yorumlar">Yorumlar</a><a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-line" href="https://wa.me/905541900681?text=Merhaba%20Emrah%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener">WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobil menü">
+  <a href="#vitrin">Vitrin</a><a href="#portfoy">Portföy</a><a href="#yaklasim">Yaklaşım</a><a href="#yorumlar">Yorumlar</a><a href="#iletisim">İletişim</a>
+  <a class="btn btn-brass" href="tel:+905541900681">0554 190 06 81 · Ara</a>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow fade">İstanbul · Arnavutköy · 5. yıl</p>
+      <h1 style="margin-top:22px"><span class="ln"><span>Emrah</span></span><span class="ln"><span><em>Akşit</em></span></span></h1>
+      <p class="role fade d1"><strong>RE/MAX Marca ofisi gayrimenkul danışmanı.</strong> Konut, villa ve çiftlik evi, ticari ve sanayi gayrimenkulünde alım, satım ve kiralama süreçlerini baştan sona kişisel olarak yürütür.</p>
+      <div class="ctas fade d2">
+        <a class="btn btn-brass" href="https://wa.me/905541900681?text=Merhaba%20Emrah%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp'tan yazın</a>
+        <a class="btn btn-line" href="tel:+905541900681"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0554 190 06 81</a>
+      </div>
+    </div>
+    <a class="arch fade d3" href="#vitrin" aria-label="Öne çıkan ilana git">
+      <img id="archImg" src="img/ilan/e01.webp" alt="Silivri Fenerköy'deki çiftlik evinin bahçeden görünümü" width="1400" height="1037">
+      <span class="arch-tag"><span class="eyebrow" style="font-size:10px">Öne çıkan portföy</span><b>Silivri Fenerköy</b>19.450 m² arazi içinde çiftlik evi →</span>
+    </a>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="show sec" id="vitrin">
+  <div class="wrap">
+    <div class="show-title rv">
+      <div>
+        <p class="eyebrow">Öne çıkan ilan · Satılık çiftlik evi</p>
+        <h2 style="margin-top:16px">Silivri Fenerköy'de<br><em>19.450 m²</em> bahçeli çiftlik evi</h2>
+        <div class="chips">
+          <span class="chip">8+1</span><span class="chip">1.000 m² brüt · 800 m² net</span><span class="chip">4 banyo</span><span class="chip">Yapım yılı 2005</span><span class="chip">Krediye uygun</span>
+        </div>
+      </div>
+      <div class="price">
+        <b>110.000.000 ₺</b>
+        <small>RE/MAX portföy no P22241744 · Yayın tarihi 29.09.2026</small>
+      </div>
+    </div>
+
+    <div class="stage-wrap rv">
+      <div class="stage-label">
+        <span>Sürükleyerek evin içinde dolaşın · fotoğrafa dokunup büyütün</span>
+        <div class="stage-nav">
+          <button class="circ" id="rPrev" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="circ" id="rNext" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="stage" id="stage" role="region" aria-label="3D fotoğraf galerisi"><div class="ring" id="ring"></div></div>
+      <div class="rooms" id="rooms" role="tablist" aria-label="Alan seçimi"></div>
+    </div>
+
+    <div class="show-grid">
+      <div class="panel rv">
+        <div class="panel-h"><h3>Arazi maketi</h3><span class="eyebrow" style="font-size:10px">Temsili · 3D</span></div>
+        <div class="maket" id="maket">
+          <div class="maket-fallback" id="maketFb">3D maket yükleniyor…</div>
+          <span class="maket-hint" id="maketHint">← Sürükleyip çevirin →</span>
+          <div class="maket-legend">
+            <span><i style="background:#7c8f58"></i>Bahçe</span><span><i style="background:#4f6b3a"></i>Meyve ağaçları</span><span><i style="background:#e7dcc6"></i>Yapı</span><span><i style="background:#c9a36a"></i>Çocuk parkı</span><span><i style="background:#9b8a74"></i>Giriş yolu</span>
+          </div>
+        </div>
+        <div class="ratio">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(212,181,126,.18)" stroke-width="5"/><circle id="ratioArc" cx="21" cy="21" r="15.9" fill="none" stroke="#d4b57e" stroke-width="5" stroke-dasharray="0 100" stroke-dashoffset="25" style="transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.1,1)"/></svg>
+          <div><b>%5,1</b><p>Brüt yapı alanının (1.000 m²) toplam araziye (19.450 m²) oranı. Arazinin geri kalanı bahçe, meyve ağaçları, çocuk parkı ve açık otopark olarak kullanılıyor.</p></div>
+        </div>
+        <p class="note"><strong style="color:#cfd2cf">Temsili maket:</strong> Ölçek, yerleşim ve bina formu gerçeği yansıtmaz. Arazi ve yapı büyüklükleri ilandaki m² değerlerinden hesaplanmış; bina alanı iki kata eşit bölünmüş varsayılmıştır. Kesin vaziyet planı için danışmana başvurun.</p>
+      </div>
+
+      <div class="panel rv">
+        <div class="tabs" role="tablist" aria-label="İlan özellikleri">
+          <button class="tab on" data-t="0" role="tab">Yapı</button>
+          <button class="tab" data-t="1" role="tab">Arazi &amp; yaşam</button>
+          <button class="tab" data-t="2" role="tab">Tapu &amp; durum</button>
+          <button class="tab" data-t="3" role="tab">Konum</button>
+        </div>
+        <div class="tabp on">
+          <div class="kv"><span>Oda sayısı</span><b>8+1</b></div>
+          <div class="kv"><span>Brüt / net alan</span><b>1.000 m² / 800 m²</b></div>
+          <div class="kv"><span>Banyo</span><b>4</b></div>
+          <div class="kv"><span>Kat sayısı (künye)</span><b>2</b></div>
+          <div class="kv"><span>Isıtma (künye)</span><b>Doğalgaz (kombi)</b></div>
+          <div class="kv"><span>Mutfak · balkon</span><b>Kapalı · var</b></div>
+          <div class="kv"><span>Bina yaşı</span><b>Yapım yılı 2005 · 2. el</b></div>
+          <p class="note" style="padding:12px 0 0;border:0">İlan açıklamasında “üç katlı yapı” ve “merkezi sistem ısıtma” ifadeleri de geçiyor; kesin bilgi yerinde görüşmede teyit edilir.</p>
+        </div>
+        <div class="tabp">
+          <ul class="feat">
+            <li>Toplam arazi alanı: 19.450 m²</li>
+            <li>Geniş, kullanıma uygun bahçe</li>
+            <li>Bahçe içinde çocuklar için oyun parkı</li>
+            <li>Arazide çeşitli meyve ağaçları</li>
+            <li>Açık otopark</li>
+            <li>Doğa ile iç içe, aile yaşamına uygun</li>
+          </ul>
+        </div>
+        <div class="tabp">
+          <div class="kv"><span>Tapu durumu</span><b>Kat irtifaklı tapu</b></div>
+          <div class="kv"><span>Ada / parsel</span><b>3.287 / 24</b></div>
+          <div class="kv"><span>Kullanım durumu</span><b>Boş</b></div>
+          <div class="kv"><span>Eşya</span><b>Eşyasız</b></div>
+          <div class="kv"><span>Krediye uygunluk</span><b>Evet</b></div>
+          <div class="kv"><span>Doğrulama</span><b>EİDS ile doğrulanmış ilan (RE/MAX)</b></div>
+        </div>
+        <div class="tabp">
+          <div class="kv"><span>İl / ilçe</span><b>İstanbul / Silivri</b></div>
+          <div class="kv"><span>Mahalle</span><b>Fener Mah. (Fenerköy)</b></div>
+          <p class="note" style="padding:12px 0 0;border:0">İlanda kesin adres ve mesafe bilgisi yer almıyor. Haritada yalnızca yaklaşık bölge gösterilir; konum yer gösterme randevusunda paylaşılır.</p>
+        </div>
+        <div class="map">
+          <iframe title="Yaklaşık bölge haritası — Fener Mahallesi, Silivri" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=28.245%2C41.128%2C28.335%2C41.172&amp;layer=mapnik"></iframe>
+          <span class="map-pin" aria-hidden="true"></span>
+          <span class="map-cap">Yaklaşık bölge · Fenerköy, Silivri</span>
+        </div>
+        <div class="acts">
+          <a class="btn btn-brass" href="https://wa.me/905541900681?text=Merhaba%20Emrah%20Bey%2C%20Silivri%20Fenerk%C3%B6y%27deki%2019.450%20m%C2%B2%20bah%C3%A7eli%20%C3%A7iftlik%20evi%20(RE%2FMAX%20P22241744)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Bu ilan için WhatsApp'tan bilgi al</a>
+          <a class="btn btn-line" href="https://www.sahibinden.com/ilan/emlak-konut-satilik-silivri-fenerkoy-de-genis-bahceli-19.450-m2-satilik-ciftlik-evi-1216564190/detay" target="_blank" rel="noopener">İlanı sahibinden'de gör ↗</a>
+          <a class="btn btn-line" href="https://remax.com.tr/tr/portfoy/P22241744" target="_blank" rel="noopener">İlanı RE/MAX'ta gör ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat rv"><b data-n="5.0" data-d="1">5,0</b><span>Genel puan · 71 müşteri değerlendirmesi</span></div>
+      <div class="stat rv"><b data-n="14">14</b><span>Aktif portföy</span></div>
+      <div class="stat rv"><b data-n="93">93</b><span>Gün · ortalama satış süresi (son 6 ay)</span></div>
+      <div class="stat rv"><b data-n="27">27</b><span>Gün · ortalama kiralama süresi (son 6 ay)</span></div>
+      <div class="stat rv"><b data-n="5">5.</b><span>Yıl · sektörde</span></div>
+    </div>
+    <p class="src">Kaynak: <a href="https://remax.com.tr/tr/danisman/28305-859/emrah-aksit" target="_blank" rel="noopener">RE/MAX danışman profili</a>, 19.12.2026 itibarıyla.</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="port sec" id="portfoy">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="eyebrow">Aktif portföy</p><h2 style="margin-top:14px">Konuttan <em>fabrikaya</em>,<br>her ölçekte gayrimenkul</h2></div>
+      <div class="filters" role="tablist" aria-label="İlan filtresi">
+        <button class="flt on" data-f="all">Tümü</button><button class="flt" data-f="sat">Satılık</button><button class="flt" data-f="kir">Kiralık</button><button class="flt" data-f="dev">Devren</button>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="port-links rv">
+      <a class="btn btn-dark" href="https://remax.com.tr/tr/danisman/28305-859/emrah-aksit?tab=portfoylerim" target="_blank" rel="noopener">Tüm portföy · RE/MAX profili ↗</a>
+      <a class="btn btn-line-dark" href="https://www.emlakjet.com/danismanlar/emrah-aksit-1584341" target="_blank" rel="noopener">Emlakjet profili ↗</a>
+      <a class="btn btn-line-dark" href="https://www.sahibinden.com/ilan/emlak-konut-satilik-silivri-fenerkoy-de-genis-bahceli-19.450-m2-satilik-ciftlik-evi-1216564190/detay" target="_blank" rel="noopener">sahibinden ilanı ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="appr sec" id="yaklasim">
+  <div class="wrap">
+    <div class="appr-grid">
+      <div class="rv">
+        <p class="eyebrow">Yaklaşım</p>
+        <p class="appr-quote" style="margin-top:22px">Gayrimenkulde en değerli şey <em>güven</em>; onu da her aşamada açık bilgiyle kazanırsınız.</p>
+        <div class="appr-who"><span class="mono">EA</span><span>Emrah Akşit<br>RE/MAX Marca ofisi gayrimenkul danışmanı · MAX Sistem</span></div>
+      </div>
+      <ol class="steps">
+        <li class="rv"><div><h3>Dinlemek</h3><p>Ne aradığınızı, bütçenizi ve zamanlamanızı netleştirerek başlar; konut, yatırım ya da ticari ihtiyaç ayrı ayrı ele alınır.</p></div></li>
+        <li class="rv"><div><h3>Doğru portföy</h3><p>Arnavutköy merkezli, İstanbul Avrupa yakası ve Trakya'ya uzanan portföyden ihtiyacınıza uyan seçenekler sunulur.</p></div></li>
+        <li class="rv"><div><h3>Düzenli bilgilendirme</h3><p>Gösterimden teklife, tapudan teslime kadar süreç adım adım paylaşılır; hiçbir aşamada bilgisiz kalmazsınız.</p></div></li>
+        <li class="rv"><div><h3>Sonuç</h3><p>Satış, alım ya da kiralama; süreç baştan sona tek bir danışman tarafından takip edilir.</p></div></li>
+      </ol>
+    </div>
+    <div class="areas rv">
+      <div class="area"><b>Konut</b><span>Daire, rezidans, kiralık daire</span></div>
+      <div class="area"><b>Villa &amp; çiftlik</b><span>Silivri Fenerköy'de geniş bahçeli mülkler</span></div>
+      <div class="area"><b>Ticari &amp; sanayi</b><span>Fabrika, imalathane, komple bina</span></div>
+      <div class="area"><b>Devren işletme</b><span>Restoran ve kafe devirleri</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="revs sec" id="yorumlar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="eyebrow">Müşteri yorumları</p><h2 style="margin-top:14px">Sözün değil,<br><em>sürecin</em> kanıtı</h2></div>
+      <div class="score"><b>5,0</b><span>71 değerlendirme<br>RE/MAX profili</span></div>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="rev-foot">
+      <div class="bar" aria-hidden="true"><i id="barI"></i></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="circ" id="tPrev" aria-label="Önceki yorum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="circ" id="tNext" aria-label="Sonraki yorum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a class="btn btn-line" href="https://remax.com.tr/tr/danisman/28305-859/emrah-aksit?tab=musteri-yorumlari" target="_blank" rel="noopener">Tüm yorumlar · RE/MAX ↗</a>
+      </div>
+    </div>
+    <p class="src">Yorumlar RE/MAX danışman sayfasından birebir alıntıdır; RE/MAX'ın gizlediği adlar baş harfle gösterilmiştir.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta sec" id="iletisim">
+  <div class="wrap">
+    <p class="eyebrow rv">İletişim</p>
+    <h2 class="cta-big rv" style="margin-top:18px">Bir kahve,<br><em>bir görüşme.</em></h2>
+    <div class="cta-grid">
+      <div class="clist rv">
+        <a href="https://wa.me/905541900681?text=Merhaba%20Emrah%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener"><span>WhatsApp</span><b>0554 190 06 81 ↗</b></a>
+        <a href="tel:+905541900681"><span>Cep</span><b>0554 190 06 81</b></a>
+        <a href="tel:+902124778787"><span>Ofis</span><b>0212 477 87 87</b></a>
+        <a href="mailto:emrah@remax-marca.com"><span>E-posta</span><b>emrah@remax-marca.com</b></a>
+      </div>
+      <div class="office rv">
+        <p class="eyebrow">Ofis</p>
+        <h3 style="margin-top:12px">RE/MAX Marca</h3>
+        <p>Yeşilbayır Mah. Hadımköy–İstanbul Cad. No: 112 İç Kapı No: 3<br>Arnavutköy / İstanbul</p>
+        <div class="btns">
+          <a class="btn btn-brass" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.1363133736929,28.6230393959093" target="_blank" rel="noopener">Yol tarifi al ↗</a>
+          <a class="btn btn-line" href="https://maps.google.com/maps?q=41.1363133736929,28.6230393959093" target="_blank" rel="noopener">Haritada aç ↗</a>
+        </div>
+        <div class="plats">
+          <a href="https://remax.com.tr/tr/danisman/28305-859/emrah-aksit" target="_blank" rel="noopener"><span>RE/MAX danışman profili</span><span>↗</span></a>
+          <a href="https://www.emlakjet.com/danismanlar/emrah-aksit-1584341" target="_blank" rel="noopener"><span>Emlakjet danışman profili</span><span>↗</span></a>
+          <a href="https://www.sahibinden.com/ilan/emlak-konut-satilik-silivri-fenerkoy-de-genis-bahceli-19.450-m2-satilik-ciftlik-evi-1216564190/detay" target="_blank" rel="noopener"><span>sahibinden · Fenerköy çiftlik evi ilanı</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p>© 2026 Emrah Akşit · RE/MAX Marca ofisi gayrimenkul danışmanı. Bu site Emrah Akşit'in kişisel tanıtım sitesidir; RE/MAX Türkiye'nin resmi sitesi değildir. İlan bilgileri RE/MAX portföy sayfalarından alınmıştır; güncel durum için danışmana başvurun. Taşınmaz Ticareti Yetki Belgesi No: 3408890-002.</p>
+    <a href="https://www.ipekyolumedia.com" target="_blank" rel="noopener">Tasarım: İpekyolu Media</a>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/905541900681?text=Merhaba%20Emrah%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <button class="circ prev" id="lbPrev" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="circ next" id="lbNext" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="circ close" id="lbClose" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>document.body.classList.add('loaded'));
+setTimeout(()=>document.body.classList.add('loaded'),900);
+
+/* header + menu */
+const hdr=$('#hdr'),fab=$('#fab');let lastY=0;
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);hdr.classList.toggle('hide',y>lastY&&y>500&&!document.body.classList.contains('menu-open'));fab.classList.toggle('on',y>innerHeight*.8);lastY=y},{passive:true});
+const burger=$('#burger');
+burger.onclick=()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)};
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)}));
+
+/* parallax hero */
+if(!RM){const bg=$('#heroBg'),ai=$('#archImg');let t=false;
+addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight*1.2){bg.style.transform=`translate3d(0,${y*.25}px,0) scale(1.08)`;ai.style.transform=`translate3d(0,${-y*.08}px,0)`}t=false})},{passive:true});
+const g=$('.glow');if(matchMedia('(pointer:fine)').matches){g.style.opacity=1;addEventListener('pointermove',e=>{g.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`},{passive:true})}}
+
+/* ticker */
+const tk=['Konut','Villa &amp; çiftlik evi','Ticari gayrimenkul','Fabrika &amp; imalathane','Devren işletme','Arnavutköy','Silivri','Bahçelievler','Kapaklı'];
+const tkh=tk.map(x=>`<span>${x}</span><span><i>✦</i></span>`).join('');$('#ticker').innerHTML=tkh+tkh;
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const b=e.target.querySelector('b[data-n]');if(b&&!RM)count(b)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+function count(b){const n=parseFloat(b.dataset.n),d=+b.dataset.d||0,suf=b.textContent.endsWith('.')?'.':'';const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600),v=n*(1-Math.pow(1-p,3));b.textContent=v.toFixed(d).replace('.',',')+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+
+/* 3D ring gallery */
+const P=[['e01','Bahçeden görünüm'],['e02','Taş avlu'],['e05','Geniş bahçe'],['e07','Meyve ağaçları'],['e08','Çocuk parkı'],['e13','Ev ve otopark'],['e17','Salon ve yemek alanı'],['e19','Ahşap tavanlı salon'],['e20','Şömine köşesi'],['e21','Mutfak'],['e29','Yatak odası'],['e31','Banyo']];
+const ALL=P.concat([['e03','Avlu ve güller'],['e04','Bahçe cephesi'],['e06','Bahçe ve çit'],['e14','Giriş holü'],['e26','Oturma odası'],['e36','Üst kat holü']]);
+const ring=$('#ring'),stage=$('#stage'),rooms=$('#rooms'),N=P.length,STEP=360/N;
+let cw,R,rot=0,target=0,vel=0,active=0;
+P.forEach((p,i)=>{const f=document.createElement('figure');f.className='card3d';f.innerHTML=`<img src="img/ilan/${p[0]}.webp" alt="${p[1]}" loading="lazy" draggable="false"><figcaption>${p[1]}</figcaption>`;f.dataset.i=i;ring.appendChild(f);
+const b=document.createElement('button');b.className='room';b.textContent=p[1];b.setAttribute('role','tab');b.onclick=()=>goTo(i);rooms.appendChild(b)});
+const cards=$$('.card3d'),rbtn=$$('.room');
+function size(){const w=stage.clientWidth;cw=Math.min(440,Math.max(220,w*.36));R=Math.round(cw/2/Math.tan(Math.PI/N))+30;stage.style.setProperty('--cw',cw+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);render()}
+function render(){ring.style.transform=`translateZ(${-R-40}px) rotateY(${rot}deg)`;let a=Math.round(-rot/STEP)%N;if(a<0)a+=N;if(a!==active||!rbtn[a].classList.contains('on')){active=a;cards.forEach((c,i)=>c.classList.toggle('dim',i!==a));rbtn.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-selected',i===a)})}}
+function goTo(i){let d=(-i*STEP)-target;d=((d%360)+540)%360-180;target+=d;if(RM){rot=target;render()}}
+let drag=false,sx=0,sr=0,moved=0,auto=!RM,lastT=0;
+stage.addEventListener('pointerdown',e=>{drag=true;moved=0;sx=e.clientX;sr=target;stage.classList.add('drag');auto=false});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=sr+dx*.25;if(RM){rot=target;render()}},{passive:true});
+addEventListener('pointerup',()=>{if(!drag)return;drag=false;stage.classList.remove('drag');target=Math.round(target/STEP)*STEP;if(RM){rot=target;render()}});
+stage.addEventListener('click',e=>{if(moved>6)return;const c=e.target.closest('.card3d');if(!c)return;const i=+c.dataset.i;if(i===active)openLB(ALL.findIndex(a=>a[0]===P[i][0]));else goTo(i)});
+$('#rPrev').onclick=()=>{auto=false;goTo((active-1+N)%N)};$('#rNext').onclick=()=>{auto=false;goTo((active+1)%N)};
+let visible=false;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(stage);
+function loop(t){if(visible&&!RM){if(auto&&!drag&&t-lastT>3800){lastT=t;goTo((active+1)%N)}rot+=(target-rot)*.08;if(Math.abs(target-rot)>.01)render()}requestAnimationFrame(loop)}
+size();addEventListener('resize',size);if(!RM)requestAnimationFrame(loop);
+stage.addEventListener('mouseenter',()=>auto=false);
+
+/* lightbox */
+const lb=$('#lb'),lbImg=$('#lbImg'),lbCap=$('#lbCap');let li=0,lastFocus;
+function openLB(i){li=i<0?0:i;lastFocus=document.activeElement;showLB();lb.classList.add('on');$('#lbClose').focus();document.body.style.overflow='hidden'}
+function showLB(){lbImg.src=`img/ilan/${ALL[li][0]}.webp`;lbImg.alt=ALL[li][1];lbCap.textContent=`${ALL[li][1]} · ${li+1} / ${ALL.length}`}
+function closeLB(){lb.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+$('#lbClose').onclick=closeLB;$('#lbPrev').onclick=()=>{li=(li-1+ALL.length)%ALL.length;showLB()};$('#lbNext').onclick=()=>{li=(li+1)%ALL.length;showLB()};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')$('#lbNext').click();if(e.key==='ArrowLeft')$('#lbPrev').click()});
+
+/* tabs */
+const tabs=$$('.tab'),tps=$$('.tabp');tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});tps.forEach((p,i)=>p.classList.toggle('on',i==t.dataset.t))});
+
+/* ratio arc */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#ratioArc').setAttribute('stroke-dasharray','5.14 94.86');o.disconnect()}},{threshold:.5}).observe($('.ratio'));
+
+/* portfolio */
+const L=[
+['P71058457','SATILIK','sat','711.000.000 ₺','Fabrika & üretim tesisi',"Teskoop'ta satılık sıfır fabrika, tüm katlara araç girer",'Arnavutköy / Deliklikaya','4.573 m²'],
+['P77522352','SATILIK','sat','25.000.000 ₺','Villa',"Silivri Fenerköy'de geniş bahçeli 4.863 m² villa",'Silivri / Fener','5+1 · 300 m²'],
+['P52134050','SATILIK','sat','26.000.000 ₺','Daire',"Üsküdar Emaar Square The Residence'ta 2+1 lüks rezidans dairesi",'Üsküdar / Ünalan','2+1 · 144 m²'],
+['P73264152','SATILIK','sat','21.700.000 ₺','Komple bina',"Bahçelievler'de cadde görüşlü 660 m² komple bina",'Bahçelievler / Zafer','660 m²'],
+['P08424273','DEVREN SATILIK','dev','22.000.000 ₺','Restoran & lokanta','Fatih sahilde Haliç manzaralı gemi restoran & kafe','Fatih / Ayvansaray','480 m²'],
+['P13177642','DEVREN KİRALIK','dev','74.000.000 ₺','Restoran & lokanta',"Florya Şenlikköy'de 150 kişi kapasiteli şık restoran",'Bakırköy / Şenlikköy','400 m²'],
+['P05038780','SATILIK','sat','25.000.000 ₺','Villa',"Fırsat: Silivri Fenerköy'de geniş bahçeli 4.863 m² villa",'Silivri / Fener','5+1 · 300 m²'],
+['P81724688','KİRALIK','kir','375.000 ₺','Fabrika & üretim tesisi',"Esenyurt'ta 1000 m² giriş kat kiralık fabrika",'Esenyurt / Osmangazi','2.510 m²'],
+['P05548208','SATILIK','sat','11.650.000 ₺','İmalathane',"Kapaklı BOSTİM-1 Sanayi Sitesi'nde satılık imalathane",'Kapaklı / Karaağaç','366 m²'],
+['P45472737','SATILIK','sat','8.300.000 ₺','İmalathane',"Kapaklı BOSTİM'de 210 m² 36 ay faizsiz vadeli imalathane",'Kapaklı / Karaağaç','210 m²'],
+['P18641326','KİRALIK','kir','120.000 ₺','İmalathane',"Yenibosna Doğu Sanayi Sitesi'nde kiralık imalathane & atölye",'Bahçelievler / Yenibosna','440 m²'],
+['P86142850','KİRALIK','kir','120.000 ₺','İmalathane',"Doğu Sanayi Sitesi'nde 350 m² kiralık imalathane",'Bahçelievler / Yenibosna','440 m²'],
+['P24168312','KİRALIK','kir','50.000 ₺','Daire',"Bağcılar Yenimahalle'de kiralık 3+1 daire",'Bağcılar / Yenimahalle','3+1 · 105 m²']];
+$('#pgrid').innerHTML=L.map(l=>`<a class="pcard rv" data-k="${l[2]}" href="https://remax.com.tr/tr/portfoy/${l[0]}" target="_blank" rel="noopener"><div class="ph"><img src="img/portfoy/${l[0]}.webp" alt="${l[5]}" loading="lazy" width="400" height="225"><span class="badge">${l[1]}</span></div><div class="bd"><div class="pr">${l[3]}</div><div class="ty">${l[4]}</div><h3>${l[5]}</h3><div class="meta"><span>${l[6]}</span><span>${l[7]}</span></div></div></a>`).join('');
+$$('#pgrid .rv').forEach(el=>io.observe(el));
+$$('.flt').forEach(b=>b.onclick=()=>{$$('.flt').forEach(x=>x.classList.toggle('on',x===b));$$('.pcard').forEach(c=>c.classList.toggle('hidden',b.dataset.f!=='all'&&c.dataset.k!==b.dataset.f))});
+
+/* reviews */
+const RV=[
+['Z. K.','06.10.2026','Bir yıldır hiçbir emlakçının kiralayamadığı yerimi Emrah Bey sadece 1 ayda kiraladı. … İmkânsızı başardı diyebilirim.'],
+['Dilek Karababa','10.12.2025','Uzun yıllardır başka danışman firmalar ile satışını gerçekleştiremediğimiz çok hisseli fabrika gayrimenkulümüzü sahip olduğu tecrübe ve portföy çeşitliği sayesinde kısa sürede satışını gerçekleştiren Emrah Bey\'e teşekkürlerimizi iletiyoruz.'],
+['S. Ç.','20.10.2026','Evimizin satış sürecinde Emrah Bey’in ilgisinden ve profesyonel yaklaşımından çok memnun kaldık. Süreci başından sonuna kadar titizlikle takip etti.'],
+['Bülent Çetin','30.10.2025','Emrah Bey, ticari mülkümü kısa sürede güvenilir bir kiracıya kiralamamı sağladı. Süreç boyunca profesyonel, ilgili ve çözüm odaklıydı.'],
+['A. C.','28.10.2026','Ticari mülk alım sürecimizde Emrah Bey bize her konuda yardımcı oldu. Güvenilir ve işini titizlikle yapan bir danışman.'],
+['A. Ç.','31.10.2025','Kıbrıs’ta yatırım yaparken en çok önem verdiğim şey güvenilir bir danışmandı. Emrah Akşit süreci en başından sonuna kadar profesyonelce yönetti.']];
+const track=$('#track');
+track.innerHTML=RV.map(r=>`<article class="rcard"><div><div class="q" aria-hidden="true">“</div><blockquote>${r[2]}</blockquote></div><footer><div><b>${r[0]}</b>${r[1]} · RE/MAX</div><span class="stars" aria-label="5 yıldız">★★★★★</span></footer></article>`).join('');
+const barI=$('#barI');function bar(){const m=track.scrollWidth-track.clientWidth;const p=m>0?track.scrollLeft/m:0;barI.style.transform=`translateX(${p*400}%)`}
+track.addEventListener('scroll',bar,{passive:true});bar();
+const stepW=()=>track.querySelector('.rcard').offsetWidth+22;
+$('#tPrev').onclick=()=>track.scrollBy({left:-stepW(),behavior:RM?'auto':'smooth'});$('#tNext').onclick=()=>track.scrollBy({left:stepW(),behavior:RM?'auto':'smooth'});
+let td=false,tx=0,tl=0;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;td=true;tx=e.clientX;tl=track.scrollLeft;track.classList.add('drag')});
+addEventListener('pointermove',e=>{if(td)track.scrollLeft=tl-(e.clientX-tx)});
+addEventListener('pointerup',()=>{if(!td)return;td=false;track.classList.remove('drag');const s=stepW();track.scrollTo({left:Math.round(track.scrollLeft/s)*s,behavior:RM?'auto':'smooth'})});
+})();
+</script>
+
+<script type="module">
+/* 3D arazi maketi — temsili */
+const host=document.getElementById('maket'),fb=document.getElementById('maketFb'),hint=document.getElementById('maketHint');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started=false;
+new IntersectionObserver(async(e,o)=>{if(!e[0].isIntersecting||started)return;started=true;o.disconnect();
+  try{
+    const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;
+    const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    build(T);fb.remove();
+  }catch(err){fb.textContent='3D maket bu cihazda gösterilemiyor. Arazi 19.450 m², yapı 1.000 m² brüt (oran ≈ %5,1).'}
+},{rootMargin:'200px'}).observe(host);
+
+function build(T){
+  const W=()=>host.clientWidth,H=()=>host.clientHeight;
+  const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());
+  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;host.prepend(r.domElement);
+  const sc=new T.Scene();sc.fog=new T.Fog(0x161e24,260,520);
+  const cam=new T.PerspectiveCamera(34,W()/H(),1,1000);
+  sc.add(new T.HemisphereLight(0xfff4e0,0x1d262d,1.1));
+  const sun=new T.DirectionalLight(0xffe2b0,1.6);sun.position.set(-90,140,70);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,far:400});sc.add(sun);
+  const G=new T.Group();sc.add(G);
+  const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.9,metalness:0});
+  // 1 birim = 1 m. 19.450 m² ≈ 139,5 m x 139,5 m (temsili kare)
+  const S=Math.sqrt(19450);
+  const base=new T.Mesh(new T.BoxGeometry(S+6,6,S+6),mat(0x2a2620));base.position.y=-3.2;base.receiveShadow=true;G.add(base);
+  const lawn=new T.Mesh(new T.BoxGeometry(S,1,S),mat(0x7c8f58));lawn.position.y=-.5;lawn.receiveShadow=true;G.add(lawn);
+  // sınır çizgisi
+  const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(S,1.2,S)),new T.LineBasicMaterial({color:0xd4b57e}));edge.position.y=-.4;G.add(edge);
+  // giriş yolu
+  const road=new T.Mesh(new T.BoxGeometry(8,.3,62),mat(0x9b8a74));road.position.set(-18,.05,S/2-31);road.receiveShadow=true;G.add(road);
+  const park=new T.Mesh(new T.BoxGeometry(34,.3,22),mat(0x9b8a74));park.position.set(-18,.06,8);park.receiveShadow=true;G.add(park);
+  // yapı: brüt 1.000 m² / 2 kat = 500 m² taban (L form, temsili)
+  const house=new T.Group();
+  const wall=mat(0xe7dcc6),roofM=mat(0x8a4b32),wood=mat(0x9a5a3a);
+  function wing(w,d,x,z,rotY=0){const g=new T.Group();
+    const b1=new T.Mesh(new T.BoxGeometry(w,3.4,d),mat(0xb8aa92));b1.position.y=1.7;
+    const b2=new T.Mesh(new T.BoxGeometry(w,3.2,d),wood);b2.position.y=5;
+    [b1,b2].forEach(m=>{m.castShadow=m.receiveShadow=true;g.add(m)});
+    const sh=new T.Shape();sh.moveTo(-d/2-.8,0);sh.lineTo(d/2+.8,0);sh.lineTo(0,3.6);sh.closePath();
+    const roof=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:w+1.2,bevelEnabled:false}),roofM);roof.rotation.y=Math.PI/2;roof.position.set(-(w+1.2)/2,6.6,0);roof.castShadow=true;g.add(roof);
+    g.position.set(x,0,z);g.rotation.y=rotY;house.add(g)}
+  wing(25,12,0,0);wing(20,10,-7.5,11,Math.PI/2);
+  house.position.set(4,0,-6);G.add(house);
+  // taş avlu
+  const yard=new T.Mesh(new T.BoxGeometry(16,.25,14),mat(0xcbbfa9));yard.position.set(8,.05,8);yard.receiveShadow=true;G.add(yard);
+  // meyve bahçesi
+  const trunk=mat(0x5a4632),leaf=mat(0x4f6b3a),leaf2=mat(0x5f7d44);
+  const tg=new T.CylinderGeometry(.35,.45,2.4,6),cg=new T.IcosahedronGeometry(2.6,0);
+  for(let i=0;i<9;i++)for(let j=0;j<7;j++){const x=18+i*5.6+(j%2)*1.8,z=-62+j*6.2;
+    const t=new T.Mesh(tg,trunk);t.position.set(x,1.2,z);t.castShadow=true;G.add(t);
+    const c=new T.Mesh(cg,(i+j)%2?leaf:leaf2);c.position.set(x,3.8,z);c.scale.setScalar(.8+((i*7+j*3)%5)*.07);c.castShadow=true;G.add(c)}
+  // çit ağaçları
+  for(let k=0;k<22;k++){const c=new T.Mesh(new T.ConeGeometry(2.2,9,7),leaf);c.position.set(-S/2+3,4.5,-S/2+6+k*6.1);c.castShadow=true;G.add(c)}
+  // çocuk parkı
+  const play=new T.Group();const pm=mat(0xc9a36a);
+  const pf=new T.Mesh(new T.BoxGeometry(10,.2,8),mat(0xd9c9a6));pf.position.y=.1;play.add(pf);
+  const tw=new T.Mesh(new T.BoxGeometry(2.4,3,2.4),pm);tw.position.set(-2,1.5,0);tw.castShadow=true;play.add(tw);
+  const sl=new T.Mesh(new T.BoxGeometry(5,.3,1.2),mat(0xd9b04a));sl.position.set(1.4,1.4,0);sl.rotation.z=-.5;sl.castShadow=true;play.add(sl);
+  play.position.set(30,0,22);G.add(play);
+  // etiketler (sprite)
+  function label(txt,x,y,z){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const g=cv.getContext('2d');
+    g.fillStyle='rgba(15,20,24,.82)';g.beginPath();g.roundRect(8,24,496,80,40);g.fill();g.strokeStyle='#d4b57e';g.lineWidth=2;g.stroke();
+    g.fillStyle='#f4efe6';g.font='500 38px Manrope, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,66);
+    const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false}));sp.scale.set(26,6.5,1);sp.position.set(x,y,z);sp.renderOrder=9;G.add(sp)}
+  label('Yapı · 1.000 m² brüt',4,18,-6);label('Arazi · 19.450 m²',-40,10,-58);label('Meyve ağaçları',40,13,-46);label('Çocuk parkı',30,9,22);
+  // kamera + etkileşim
+  let ang=-.75,tAng=ang,el=.62,tEl=el,dist=235;
+  function place(){cam.position.set(Math.sin(ang)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(ang)*Math.cos(el)*dist);cam.lookAt(0,0,0)}
+  let dn=false,px=0,py=0,idle=0;
+  host.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;hint.style.opacity=0;host.setPointerCapture(e.pointerId)});
+  host.addEventListener('pointermove',e=>{if(!dn)return;tAng-=(e.clientX-px)*.008;if(e.pointerType==='mouse')tEl=Math.min(1.25,Math.max(.25,tEl+(e.clientY-py)*.005));px=e.clientX;py=e.clientY;idle=0});
+  host.addEventListener('pointerup',()=>dn=false);host.addEventListener('pointercancel',()=>dn=false);
+  host.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();dist=Math.min(330,Math.max(140,dist+e.deltaY*.2))},{passive:false});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+  new ResizeObserver(()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();if(RM)draw()}).observe(host);
+  function draw(){place();r.render(sc,cam)}
+  if(RM){draw();host.addEventListener('pointermove',()=>{if(dn){ang=tAng;el=tEl;draw()}});return}
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;idle++;if(!dn&&idle>90)tAng+=.0018;ang+=(tAng-ang)*.08;el+=(tEl-el)*.08;draw()})();
+}
+</script>
+</body>
+</html>
