@@ -231,7 +231,7 @@ section{position:relative}
 .score{display:flex;align-items:baseline;gap:14px}
 .score b{font-family:var(--serif);font-size:clamp(64px,8vw,110px);font-weight:400;line-height:.9;color:var(--brass2)}
 .score span{font-size:14px;color:#b9bdbb}
-.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 30px;margin:0 calc(var(--pad)*-1);scrollbar-width:none;cursor:grab}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:6px var(--pad) 30px;margin:0 calc(var(--pad)*-1);scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none}
 .rcard{flex:0 0 min(420px,84vw);scroll-snap-align:start;background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:330px;user-select:none;-webkit-user-select:none;transition:border-color .4s,transform .6s var(--ease)}
@@ -308,6 +308,9 @@ footer.ft{background:#0a0e11;color:#8d9393;font-size:12px;padding:34px 0}
   .areas{grid-template-columns:1fr}
   .kv{font-size:13px}
   .stage-label .stage-nav{display:none}
+  .rooms{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:22px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+  .rooms::-webkit-scrollbar{display:none}
+  .room{flex:none}
   .clist b{font-size:19px}
   .rcard blockquote{font-size:20px}
 }
@@ -629,7 +632,7 @@ P.forEach((p,i)=>{const f=document.createElement('figure');f.className='card3d';
 const b=document.createElement('button');b.className='room';b.textContent=p[1];b.setAttribute('role','tab');b.onclick=()=>goTo(i);rooms.appendChild(b)});
 const cards=$$('.card3d'),rbtn=$$('.room');
 function size(){const w=stage.clientWidth;cw=Math.min(540,Math.max(230,w*.42));R=Math.round(cw/2/Math.tan(Math.PI/N))+30;stage.style.setProperty('--cw',cw+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);render()}
-function render(){ring.style.transform=`translateZ(${-R}px) rotateY(${rot}deg)`;let a=Math.round(-rot/STEP)%N;if(a<0)a+=N;if(a!==active||!rbtn[a].classList.contains('on')){active=a;cards.forEach((c,i)=>c.classList.toggle('dim',i!==a));rbtn.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-selected',i===a)})}}
+function render(){ring.style.transform=`translateZ(${-R}px) rotateY(${rot}deg)`;let a=Math.round(-rot/STEP)%N;if(a<0)a+=N;if(a!==active||!rbtn[a].classList.contains('on')){active=a;cards.forEach((c,i)=>c.classList.toggle('dim',i!==a));rbtn.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-selected',i===a)});const b=rbtn[a];if(rooms.scrollWidth>rooms.clientWidth)rooms.scrollTo({left:b.offsetLeft-rooms.offsetLeft-rooms.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}}
 function goTo(i){let d=(-i*STEP)-target;d=((d%360)+540)%360-180;target+=d;if(RM){rot=target;render()}}
 let drag=false,sx=0,sr=0,moved=0,auto=!RM,lastT=0;
 stage.addEventListener('pointerdown',e=>{drag=true;moved=0;sx=e.clientX;sr=target;stage.classList.add('drag');auto=false});
